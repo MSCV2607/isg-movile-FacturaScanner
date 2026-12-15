@@ -52,14 +52,81 @@ export const styles = StyleSheet.create({
     color: colors.danger,
     textAlign: 'center',
   },
-  crearCuenta: {
-    alignItems: 'center',
-    paddingVertical: spacing.sm,
+  empresaBloque: {
+    gap: spacing.sm,
   },
-  crearCuentaTexto: {
+  empresaLabel: {
+    fontSize: fontSize.label,
+    fontWeight: fontWeight.semibold,
+    color: colors.textPrimary,
+  },
+  botonCodigo: {
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.lg,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: colors.primary,
+    backgroundColor: colors.surfaceMuted,
+  },
+  botonCodigoPresionado: {
+    opacity: 0.8,
+  },
+  botonCodigoError: {
+    borderColor: colors.danger,
+  },
+  botonCodigoTexto: {
+    flex: 1,
+    fontSize: fontSize.button,
+    fontWeight: fontWeight.bold,
+    color: colors.primary,
+  },
+  empresaElegida: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.lg,
+    borderWidth: 1.5,
+    borderColor: colors.success,
+    backgroundColor: colors.successSurface,
+  },
+  empresaIcono: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  empresaTextos: {
+    flex: 1,
+  },
+  empresaNombre: {
     fontSize: fontSize.body,
+    fontWeight: fontWeight.bold,
+    color: colors.textPrimary,
+  },
+  empresaEstado: {
+    fontSize: fontSize.caption,
+    color: colors.success,
+  },
+  cambiar: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.sm,
+  },
+  cambiarTexto: {
+    fontSize: fontSize.label,
     fontWeight: fontWeight.semibold,
     color: colors.primary,
+  },
+  errorTexto: {
+    fontSize: fontSize.caption,
+    color: colors.danger,
   },
   version: {
     fontSize: fontSize.caption,

@@ -1,7 +1,9 @@
-/** Empresa tal como la devuelve GET /api/Empresas de la api de empresas. */
+/** Respuesta de Consultoría al consultar un código de seis dígitos. */
 export interface EmpresaDto {
-  id: number;
-  nombre: string;
-  urlAuth: string;
-  activa?: boolean;
+  nombre: string | null;
+  urlAuth: string | null;
+  urlCompras: string | null;
+  baja: boolean;
+  fechaBaja: string | null;
+  mensaje: string | null;
 }

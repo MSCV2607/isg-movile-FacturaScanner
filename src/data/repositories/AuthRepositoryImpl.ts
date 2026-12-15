@@ -1,6 +1,5 @@
 import { ResultadoLogin } from '@domain/entities/ResultadoLogin';
-import { ResultadoRegistro } from '@domain/entities/ResultadoRegistro';
-import { AuthRepository, DatosLogin, DatosRegistro } from '@domain/repositories/AuthRepository';
+import { AuthRepository, DatosLogin } from '@domain/repositories/AuthRepository';
 
 import { AuthHttpDataSource } from '../datasources/AuthHttpDataSource';
 
@@ -35,6 +34,7 @@ export class AuthRepositoryImpl implements AuthRepository {
         password: datos.password,
         instalacionId: datos.instalacionId,
         plataforma: datos.plataforma,
+        nombreDispositivo: datos.nombreDispositivo,
       });
     } catch {
       return { exito: false, mensaje: 'No se pudo conectar con el servidor de tu empresa. Revisá tu conexión.' };
@@ -58,39 +58,6 @@ export class AuthRepositoryImpl implements AuthRepository {
     };
   }
 
-  async registrar(datos: DatosRegistro): Promise<ResultadoRegistro> {
-    let respuesta;
-    try {
-      respuesta = await this.dataSource.registrar(datos.urlAuth, {
-        userName: datos.usuario,
-        nombre: datos.nombre,
-        email: datos.email,
-        password: datos.password,
-        confirmPassword: datos.password,
-      });
-    } catch {
-      return { exito: false, mensaje: 'No se pudo conectar con el servidor de tu empresa. Revisá tu conexión.' };
-    }
-
-    if (respuesta.codigoHttp >= 200 && respuesta.codigoHttp < 300) {
-      const texto = typeof respuesta.cuerpo === 'string' && respuesta.cuerpo !== '' ? respuesta.cuerpo : '';
-      return {
-        exito: true,
-        mensaje: texto || 'Registro recibido. Ingresá una vez con tu usuario: un administrador tiene que aprobar tu dispositivo antes de que puedas usar la app.',
-      };
-    }
-
-    const mensaje = leer(respuesta.cuerpo, 'mensaje', 'Mensaje');
-    return {
-      exito: false,
-      mensaje:
-        typeof mensaje === 'string' && mensaje !== ''
-          ? mensaje
-          : respuesta.codigoHttp === 404
-            ? 'No se encontró el servidor de tu empresa.'
-            : `No se pudo registrar (error ${respuesta.codigoHttp}).`,
-    };
-  }
 }
 
 function mensajePorEstado(codigo: number): string {

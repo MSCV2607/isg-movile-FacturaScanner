@@ -1,18 +1,18 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { APP_NAME, APP_VERSION } from '@core/config/appInfo';
-import { AutocompleteField } from '@presentation/components/AutocompleteField';
 import { PasswordField } from '@presentation/components/PasswordField';
 import { PrimaryButton } from '@presentation/components/PrimaryButton';
 import { TextField } from '@presentation/components/TextField';
 import { useLogin } from '@presentation/hooks/useLogin';
-import { logos } from '@presentation/theme';
+import { colors, logos } from '@presentation/theme';
 
 import { styles } from './LoginScreen.styles';
 
-// Ingreso contra la api auth de la empresa elegida (URLs en core/config/env.ts).
+// Ingreso contra la api auth de la empresa elegida.
 export function LoginScreen() {
   const router = useRouter();
   const login = useLogin();
@@ -43,16 +43,46 @@ export function LoginScreen() {
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Iniciar sesión</Text>
-          <AutocompleteField
-            label="Empresa"
-            placeholder="Elegí o escribí tu empresa"
-            value={login.empresa}
-            options={login.empresas}
-            onChangeText={login.cambiarEmpresa}
-            onSelect={login.cambiarEmpresa}
-            errorMessage={login.errorEmpresa}
-            autoCorrect={false}
-          />
+          <View style={styles.empresaBloque}>
+            <Text style={styles.empresaLabel}>Empresa</Text>
+            {login.empresa ? (
+              <View style={styles.empresaElegida}>
+                <View style={styles.empresaIcono}>
+                  <Ionicons name="business" size={20} color={colors.success} />
+                </View>
+                <View style={styles.empresaTextos}>
+                  <Text style={styles.empresaNombre} numberOfLines={1}>
+                    {login.empresa.nombre}
+                  </Text>
+                  <Text style={styles.empresaEstado}>Empresa conectada</Text>
+                </View>
+                <Pressable
+                  onPress={() => router.push('/codigo')}
+                  style={styles.cambiar}
+                  accessibilityRole="button"
+                  accessibilityLabel="Cambiar de empresa"
+                >
+                  <Text style={styles.cambiarTexto}>Cambiar</Text>
+                </Pressable>
+              </View>
+            ) : (
+              <Pressable
+                onPress={() => router.push('/codigo')}
+                style={({ pressed }) => [
+                  styles.botonCodigo,
+                  login.errorEmpresa !== '' ? styles.botonCodigoError : null,
+                  pressed && styles.botonCodigoPresionado,
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Insertar código de empresa"
+              >
+                <Ionicons name="keypad-outline" size={22} color={colors.primary} />
+                <Text style={styles.botonCodigoTexto}>Insertar código</Text>
+                <Ionicons name="chevron-forward" size={20} color={colors.primary} />
+              </Pressable>
+            )}
+            {login.errorEmpresa !== '' ? <Text style={styles.errorTexto}>{login.errorEmpresa}</Text> : null}
+          </View>
           <TextField
             label="Usuario"
             placeholder="tu.usuario"
@@ -71,9 +101,6 @@ export function LoginScreen() {
           />
           {login.errorGeneral !== '' ? <Text style={styles.errorGeneral}>{login.errorGeneral}</Text> : null}
           <PrimaryButton label="Ingresar" onPress={ingresar} loading={login.ingresando} />
-          <Pressable onPress={() => router.push('/registro')} style={styles.crearCuenta} accessibilityRole="button">
-            <Text style={styles.crearCuentaTexto}>¿No tenés cuenta? Crear cuenta</Text>
-          </Pressable>
         </View>
 
         <Text style={styles.version}>{`${APP_NAME} · versión ${APP_VERSION}`}</Text>

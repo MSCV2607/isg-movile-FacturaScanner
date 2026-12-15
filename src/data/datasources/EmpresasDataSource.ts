@@ -1,6 +1,11 @@
-import { EmpresaDto } from '../dtos/EmpresaDto';
+/** Respuesta cruda de la api de empresas para una consulta puntual. */
+export interface RespuestaEmpresa {
+  codigoHttp: number;
+  /** JSON de la respuesta, o null si venía vacía o no era JSON. */
+  cuerpo: unknown;
+}
 
-/** Lanza un error si no se puede obtener la lista (sin red, tiempo agotado, respuesta inválida). */
 export interface EmpresasDataSource {
-  obtener(): Promise<EmpresaDto[]>;
+  /** Consulta una empresa por su código. Lanza un error solo si no hay respuesta (sin red, tiempo agotado). */
+  obtenerPorCodigo(codigo: string): Promise<RespuestaEmpresa>;
 }

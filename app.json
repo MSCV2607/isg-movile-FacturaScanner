@@ -3,7 +3,7 @@
     "name": "ISG-FacturaScanner",
     "slug": "isg-facturascanner",
     "scheme": "isgfacturascanner",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -31,7 +31,8 @@
         {
           "cameraPermission": "ISG-FacturaScanner usa la cámara para leer el código QR de tus facturas."
         }
-      ]
+      ],
+      "./plugins/withConsultoriaHttp"
     ],
     "experiments": {
       "typedRoutes": true
@@ -51,6 +52,16 @@
       }
     },
     "owner": "mscv2607",
-    "ios": {}
+    "ios": {
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSExceptionDomains": {
+            "binarianet.com": {
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        }
+      }
+    }
   }
 }

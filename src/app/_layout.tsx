@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { ActualizacionProvider } from '@presentation/state/ActualizacionContext';
+import { EmpresaElegidaProvider } from '@presentation/state/EmpresaElegidaContext';
 import { FacturaEnCursoProvider } from '@presentation/state/FacturaEnCursoContext';
 import { tema } from '@presentation/theme';
 
@@ -11,8 +12,10 @@ export default function RootLayout() {
   return (
     <FacturaEnCursoProvider>
       <ActualizacionProvider>
-        <StatusBar style={tema === 'oscuro' ? 'light' : 'dark'} />
-        <Stack screenOptions={{ headerShown: false }} />
+        <EmpresaElegidaProvider>
+          <StatusBar style={tema === 'oscuro' ? 'light' : 'dark'} />
+          <Stack screenOptions={{ headerShown: false }} />
+        </EmpresaElegidaProvider>
       </ActualizacionProvider>
     </FacturaEnCursoProvider>
   );

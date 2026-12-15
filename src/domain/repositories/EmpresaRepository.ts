@@ -1,6 +1,6 @@
-import { Empresa } from '../entities/Empresa';
+import { ResultadoBusquedaEmpresa } from '../entities/ResultadoBusquedaEmpresa';
 
 export interface EmpresaRepository {
-  /** Empresas activas. Lanza un error si no se puede obtener la lista. */
-  obtenerTodas(): Promise<Empresa[]>;
+  /** Busca una empresa activa por su código de 6 dígitos. No lanza: los fallos vuelven con un mensaje. */
+  obtenerPorCodigo(codigo: string): Promise<ResultadoBusquedaEmpresa>;
 }

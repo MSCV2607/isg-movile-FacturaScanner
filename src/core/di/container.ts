@@ -2,7 +2,10 @@ import { APP_VERSION } from '@core/config/appInfo';
 import {
   CORREGIR_LECTURA_CON_IA,
   PROVEEDOR_IA,
-  URL_API_EMPRESA,
+  URL_API_CONSULTORIA,
+  URL_AUTH_DIRECTORIO,
+  USUARIO_DIRECTORIO,
+  PASSWORD_DIRECTORIO,
   USAR_EXTRACTOR_SIMULADO,
   USAR_SERVIDOR_SIMULADO,
 } from '@core/config/env';
@@ -11,8 +14,8 @@ import { ActualizacionesExpoDataSource } from '@data/datasources/Actualizaciones
 import { AjustesStorageDataSource } from '@data/datasources/AjustesStorageDataSource';
 import { ArchivosDataSource } from '@data/datasources/ArchivosDataSource';
 import { AuthHttpDataSource } from '@data/datasources/AuthHttpDataSource';
+import { TokenDirectorio } from '@data/datasources/TokenDirectorio';
 import { EmpresasHttpDataSource } from '@data/datasources/EmpresasHttpDataSource';
-import { EmpresasProvisoriasDataSource } from '@data/datasources/EmpresasProvisoriasDataSource';
 import { InstalacionStorageDataSource } from '@data/datasources/InstalacionStorageDataSource';
 import { SesionStorageDataSource } from '@data/datasources/SesionStorageDataSource';
 import { EscanerDocumentosMlKitDataSource } from '@data/datasources/EscanerDocumentosMlKitDataSource';
@@ -48,10 +51,9 @@ import { ActualizarFacturaUseCase } from '@domain/usecases/ActualizarFacturaUseC
 import { CrearRespaldoUseCase } from '@domain/usecases/CrearRespaldoUseCase';
 import { EliminarFacturaUseCase } from '@domain/usecases/EliminarFacturaUseCase';
 import { GestionarCategoriasUseCase } from '@domain/usecases/GestionarCategoriasUseCase';
+import { BuscarEmpresaPorCodigoUseCase } from '@domain/usecases/BuscarEmpresaPorCodigoUseCase';
 import { IniciarSesionUseCase } from '@domain/usecases/IniciarSesionUseCase';
 import { ObtenerAjustesUseCase } from '@domain/usecases/ObtenerAjustesUseCase';
-import { ObtenerEmpresasUseCase } from '@domain/usecases/ObtenerEmpresasUseCase';
-import { RegistrarUsuarioUseCase } from '@domain/usecases/RegistrarUsuarioUseCase';
 import { ObtenerEvolucionMensualUseCase } from '@domain/usecases/ObtenerEvolucionMensualUseCase';
 import { RestaurarRespaldoUseCase } from '@domain/usecases/RestaurarRespaldoUseCase';
 import { BuscarActualizacionUseCase } from '@domain/usecases/BuscarActualizacionUseCase';
@@ -100,10 +102,8 @@ const servidorRepository = new ServidorRepositoryImpl(
   USAR_SERVIDOR_SIMULADO ? new ServidorSimuladoDataSource() : new ServidorHttpDataSource(),
 );
 
-// Empresas y login: con URL_API_EMPRESA vacía la lista es provisoria; el auth sale siempre de la URL que tiene cada empresa.
-const empresaRepository = new EmpresaRepositoryImpl(
-  URL_API_EMPRESA.trim() !== '' ? new EmpresasHttpDataSource(URL_API_EMPRESA.trim()) : new EmpresasProvisoriasDataSource(),
-);
+const tokenDirectorio = new TokenDirectorio(URL_AUTH_DIRECTORIO, USUARIO_DIRECTORIO, PASSWORD_DIRECTORIO);
+const empresaRepository = new EmpresaRepositoryImpl(new EmpresasHttpDataSource(URL_API_CONSULTORIA, tokenDirectorio));
 const authRepository = new AuthRepositoryImpl(new AuthHttpDataSource());
 const instalacionRepository = new InstalacionRepositoryImpl(new InstalacionStorageDataSource());
 const sesionRepository = new SesionRepositoryImpl(new SesionStorageDataSource());
@@ -154,7 +154,6 @@ export const container = {
   obtenerConfiguracion: new ObtenerConfiguracionUseCase(configuracionRepository),
   guardarConfiguracion: new GuardarConfiguracionUseCase(configuracionRepository),
   probarConexion: new ProbarConexionUseCase(servidorRepository),
-  obtenerEmpresas: new ObtenerEmpresasUseCase(empresaRepository),
+  buscarEmpresaPorCodigo: new BuscarEmpresaPorCodigoUseCase(empresaRepository),
   iniciarSesion: new IniciarSesionUseCase(authRepository, instalacionRepository, sesionRepository),
-  registrarUsuario: new RegistrarUsuarioUseCase(authRepository),
 };
