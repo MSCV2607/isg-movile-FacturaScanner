@@ -8,6 +8,7 @@ import {
   formatearImporte,
 } from '@core/utils/formatters';
 import { ResumenFactura } from '@domain/entities/ResumenFactura';
+import { EstadoLocal } from '@presentation/components/EstadoLocal';
 import { colors } from '@presentation/theme';
 
 import { styles } from './FacturaListItem.styles';
@@ -26,7 +27,7 @@ export function FacturaListItem({ factura, onPress }: FacturaListItemProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
       accessibilityRole="button"
-      accessibilityLabel={`Ver detalle de la factura ${comprobante}`}
+      accessibilityLabel={`Ver detalle de la factura ${comprobante}. Estado: Local`}
     >
       <View style={styles.iconTile}>
         <Ionicons name="document-text-outline" size={22} color={colors.primary} />
@@ -47,6 +48,7 @@ export function FacturaListItem({ factura, onPress }: FacturaListItemProps) {
 
       <View style={styles.summary}>
         <Text style={styles.importe}>{formatearImporte(factura.importe)}</Text>
+        <EstadoLocal />
         <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
       </View>
     </Pressable>

@@ -3,6 +3,8 @@ import { Text, View } from 'react-native';
 import { formatearCuit, formatearImporte } from '@core/utils/formatters';
 import { Factura } from '@domain/entities/Factura';
 
+import { EstadoLocal } from '@presentation/components/EstadoLocal';
+
 import { DetailCard } from '../DetailCard';
 import { styles } from './EmisorResumen.styles';
 
@@ -23,6 +25,7 @@ export function EmisorResumen({ factura }: EmisorResumenProps) {
           <Text style={styles.chipText}>{emisor.condicionFiscal}</Text>
         </View>
       </View>
+      <EstadoLocal />
       <View style={styles.divider} />
       <View style={styles.total}>
         <Text style={styles.totalLabel}>Importe total</Text>

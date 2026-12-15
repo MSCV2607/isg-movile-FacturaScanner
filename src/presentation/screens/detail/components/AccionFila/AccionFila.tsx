@@ -14,10 +14,8 @@ type AccionFilaProps = {
   destacadaVerde?: boolean;
   /** Etiqueta de estado a la derecha, por ejemplo "Próximamente". */
   etiqueta?: string;
-  /** Flecha hacia abajo en vez de hacia la derecha cuando la fila tiene contenido desplegado. */
-  desplegada?: boolean;
   cargando?: boolean;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 /** Fila de acción con ícono, título y descripción. */
@@ -27,18 +25,17 @@ export function AccionFila({
   descripcion,
   destacadaVerde = false,
   etiqueta,
-  desplegada = false,
   cargando = false,
   onPress,
 }: AccionFilaProps) {
   return (
     <Pressable
       onPress={onPress}
-      disabled={cargando}
+      disabled={cargando || !onPress}
       style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       accessibilityRole="button"
-      accessibilityLabel={titulo}
-      accessibilityState={{ busy: cargando, expanded: desplegada }}
+      accessibilityLabel={[titulo, descripcion, etiqueta].filter(Boolean).join('. ')}
+      accessibilityState={{ busy: cargando, disabled: cargando || !onPress }}
     >
       <View style={[styles.iconTile, destacadaVerde ? styles.iconTileVerde : null]}>
         <Ionicons name={icono} size={22} color={destacadaVerde ? colors.success : colors.primary} />
@@ -58,8 +55,8 @@ export function AccionFila({
       ) : (
         <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
       )}
-      {etiqueta ? (
-        <Ionicons name={desplegada ? 'chevron-down' : 'chevron-forward'} size={18} color={colors.textSecondary} />
+      {etiqueta && onPress ? (
+        <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
       ) : null}
     </Pressable>
   );

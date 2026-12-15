@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import { View } from 'react-native';
 
+import { useEmpresaElegida } from '@presentation/state/EmpresaElegidaContext';
+
 import { AccionFila } from '../AccionFila';
-import { CorreoOtraPersona } from '../CorreoOtraPersona';
 import { DetailCard } from '../DetailCard';
 import { styles } from './AccionesExportar.styles';
 
@@ -14,10 +14,8 @@ type AccionesExportarProps = {
   onProximamente: () => void;
 };
 
-/** Exportar a Excel, enviar por correo y compartir. El envío por correo es solo visual por ahora. */
 export function AccionesExportar({ accionEnCurso, onExcel, onCompartir, onProximamente }: AccionesExportarProps) {
-  const [otroAbierto, setOtroAbierto] = useState(false);
-  const [correo, setCorreo] = useState('');
+  const { empresa } = useEmpresaElegida();
 
   return (
     <DetailCard title="Exportar y enviar">
@@ -40,16 +38,11 @@ export function AccionesExportar({ accionEnCurso, onExcel, onCompartir, onProxim
         />
         <View style={styles.divider} />
         <AccionFila
-          icono="paper-plane-outline"
-          titulo="Enviar a otra persona"
-          descripcion="Escribí un correo y se lo mandamos."
+          icono="sync-outline"
+          titulo={`Sincronizar con la base de ${empresa?.nombre || 'la empresa'}`}
+          descripcion="Se guardarán los datos en la base de datos de la empresa."
           etiqueta="Próximamente"
-          desplegada={otroAbierto}
-          onPress={() => setOtroAbierto((abierto) => !abierto)}
         />
-        {otroAbierto ? (
-          <CorreoOtraPersona correo={correo} onCorreoChange={setCorreo} onEnviar={onProximamente} />
-        ) : null}
         <View style={styles.divider} />
         <AccionFila
           icono="share-social-outline"
