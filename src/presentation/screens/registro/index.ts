@@ -1,1 +1,0 @@
-export { RegistroScreen } from './RegistroScreen';

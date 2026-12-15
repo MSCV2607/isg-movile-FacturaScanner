@@ -44,14 +44,8 @@ export const CALIDAD_PAGINA = 0.7;
 export const URL_DATOS_APK: string =
   'https://gist.githubusercontent.com/MSCV2607/03a534b0bce19f58412cdc64764ebc77/raw/apk.json';
 
-/**
- * URLs de las APIs del backend, sin barra final (ej.: 'https://algo.trycloudflare.com').
- *
- * - URL_API_EMPRESA: api centralizada de empresas. De ahí sale la lista del desplegable del login
- *   (GET /api/Empresas) y la dirección del auth de cada empresa.
- *   Vacía = se usa la lista provisoria (core/config/empresasProvisorias.ts).
- *
- * El login y el registro van siempre a la URL de auth que tiene guardada la empresa elegida (tabla Empresas, columna UrlAuth).
- * Sin ninguna dirección de auth no se puede ingresar (el login nunca se simula).
- */
-export const URL_API_EMPRESA: string = 'https://gender-identifying-isaac-watts.trycloudflare.com';
+/** Directorio de clientes y Auth central que emite el JWT de consulta. */
+export const URL_AUTH_DIRECTORIO = 'http://binarianet.com:8504';
+export const USUARIO_DIRECTORIO = 'AppIS';
+export const PASSWORD_DIRECTORIO = process.env.EXPO_PUBLIC_APPIS_PASSWORD;
+export const URL_API_CONSULTORIA = 'http://binarianet.com:8503';

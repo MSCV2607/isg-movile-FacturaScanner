@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import { generarUuidV4 } from '@core/utils/uuid';
@@ -15,6 +16,10 @@ export class InstalacionRepositoryImpl implements InstalacionRepository {
       id = generarUuidV4();
       await this.storage.guardarId(id);
     }
-    return { id, plataforma: Platform.OS === 'ios' ? 'ios' : 'android' };
+    return {
+      id,
+      plataforma: Platform.OS === 'ios' ? 'ios' : 'android',
+      nombreDispositivo: Constants.deviceName?.trim().slice(0, 100) || undefined,
+    };
   }
 }

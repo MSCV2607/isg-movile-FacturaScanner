@@ -1,5 +1,5 @@
-import { RegistroScreen } from '@presentation/screens/registro';
+import { Redirect } from 'expo-router';
 
 export default function Registro() {
-  return <RegistroScreen />;
+  return <Redirect href="/" />;
 }

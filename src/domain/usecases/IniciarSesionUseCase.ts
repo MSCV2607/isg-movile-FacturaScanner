@@ -40,6 +40,7 @@ export class IniciarSesionUseCase {
       password,
       instalacionId: instalacion.id,
       plataforma: instalacion.plataforma,
+      nombreDispositivo: instalacion.nombreDispositivo,
     });
     if (!resultado.exito) return resultado;
 
@@ -48,6 +49,7 @@ export class IniciarSesionUseCase {
       validoHasta: resultado.validoHasta,
       empresa: empresa.nombre,
       urlAuth,
+      urlCompras: empresa.urlCompras,
       usuario,
     };
     try {

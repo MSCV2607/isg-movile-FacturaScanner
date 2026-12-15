@@ -5,5 +5,6 @@ export interface Sesion {
   validoHasta: string;
   empresa: string;
   urlAuth: string;
+  urlCompras: string | null;
   usuario: string;
 }
